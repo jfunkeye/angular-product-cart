@@ -1,0 +1,28 @@
+<app-navbar
+  [cartCount]="cart.length"
+  (search)="onSearch($event)"
+  (cartClick)="toggleCart()"
+></app-navbar>
+
+<div class="product-grid">
+  <app-product-card
+    *ngFor="let product of filteredProducts"
+    [product]="product"
+    [selected]="isSelected(product)"
+    (select)="onProductSelect($event)"
+  ></app-product-card>
+</div>
+
+
+<div class="cart-panel" [class.open]="cartOpen">
+  <h3>Shopping Cart</h3>
+  <div *ngIf="cart.length === 0">Your cart is empty</div>
+  <div class="cart-item" *ngFor="let item of cart">
+    <img [src]="item.imageUrl" alt="{{item.name}}" />
+    <div class="cart-item-info">
+      <p>{{ item.name }}</p>
+      <strong>${{ item.price }}</strong>
+    </div>
+    <button class="remove-btn" (click)="removeFromCart(item)">Remove</button>
+  </div>
+</div>

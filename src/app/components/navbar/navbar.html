@@ -1,0 +1,9 @@
+<nav class="navbar">
+  <h2>Keye Shop</h2>
+
+  <app-search-input (search)="onSearch($event)"></app-search-input>
+
+  <div class="cart">
+    Cart <span class="badge">{{ cartCount }}</span>
+  </div>
+</nav>
